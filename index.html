@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="星芽守卫战：一款支持手机触屏的原创像素塔防游戏。种下五种炮塔，守住最后一颗星光萝卜。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="星芽守卫战">
+  <meta property="og:title" content="星芽守卫战">
+  <meta property="og:description" content="种下防线，守住星光。原创像素塔防游戏。">
+  <meta property="og:type" content="website">
+  <title>星芽守卫战 · Star Sprout Guard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path d="M14 4h3v3h-3v13h-3V7H8v3H5v3h3v3h3v-3h3V7h3V4z"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+    </symbol>
+    <symbol id="icon-coin" viewBox="0 0 24 24">
+      <path d="M7 3h10v2h3v4h2v6h-2v4h-3v2H7v-2H4v-4H2V9h2V5h3zm2 4H6v2H4v4h2v2h3v2h6v-2h3v-2h2v-4h-2V7h-3V5H9zm4 2l1 3 3 .5-2 2 .5 3-2.5-1.5L10 18l.5-3-2-2 3-.5z"/>
+    </symbol>
+    <symbol id="icon-carrot" viewBox="0 0 24 24">
+      <path d="M13 2h3v2h3v3h-2v2h-2v3h-2v3h-2v3h-2v2H6v-2H4v-4h2v-3h3V8h2V5h2zM9 15H7v3h3v-2h2v-2h2v-2h1V9h1V6h-2v2h-2v3h-2v3H9z"/>
+    </symbol>
+    <symbol id="icon-wave" viewBox="0 0 24 24">
+      <path d="M3 18h4v3H3zm7-4h4v7h-4zm7-4h4v11h-4zM4 5h4v4H4zm7 3h4v4h-4zm7-2h3v4h-3z"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7 4h3v2h3v3h3v4h-3v3h-3v3H7z"/>
+    </symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3zm12-1h2v2h2v4h-2v2h-2v2h-2V6h2zm0 3v2h2v-2z"/>
+    </symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3zm12 0h3v2h2v2h-2v2h-3v-2h2v-2h-2z"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 4h3v2h2v2h2V6h2V4h5v5h-2v2h-2v2h2v2h2v5h-5v-2h-2v-2h-2v2H8v2H3v-5h2v-2h2v-2H5V8H3V4z"/>
+    </symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24">
+      <path d="M11 3h3v3h3v3h3v3h-4v9H9v-9H4V9h3V6h4z"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M11 2h2v6h6v2h-6v6h-2v-6H5V8h6zm6 12h2v2h2v2h-4zm-10 3h2v2H7v2H5v-4z"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 11h11V7h3v3h3v4h-3v3h-3v-4H4z"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 4h7v2h2V4h7v16h-7v-2h-2v2H4zm3 3v9h4V8h2v8h4V7h-4v2H9V7z"/>
+    </symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24">
+      <path d="M9 3h7v2h3v3h2v7h-2v3h-3v2H9v-2H6v-2H4v-4h3v4h2v2h6v-2h2v-2h2V9h-2V7h-2V5H9zm-5 6h4v3H4z"/>
+    </symbol>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <canvas id="title-canvas" class="title-canvas" width="960" height="600" aria-hidden="true"></canvas>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <section id="screen-title" class="screen title-screen is-active" aria-labelledby="game-title">
+      <header class="title-topbar">
+        <div class="brand-lockup" aria-label="星芽守卫战">
+          <span class="brand-pip"></span>
+          <span>STAR SPROUT GUARD</span>
+        </div>
+        <div class="title-top-actions">
+          <button id="btn-sound-title" class="icon-button quiet" type="button" aria-label="切换声音" title="声音">
+            <svg class="icon icon-sound"><use href="#icon-sound"></use></svg>
+            <svg class="icon icon-mute"><use href="#icon-mute"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="title-content">
+        <div class="title-panel">
+          <div class="eyebrow title-eyebrow"><span class="eyebrow-dash"></span> PIXEL TOWER DEFENSE</div>
+          <h1 id="game-title" class="game-title">
+            <span class="title-line">星芽</span>
+            <span class="title-line title-accent">守卫战</span>
+          </h1>
+          <p class="title-subtitle">STARRY SPROUT DEFENSE</p>
+          <p class="title-copy">萤火将熄，虫潮循着星光而来。<br>种下最后的防线，别让它们啃到萝卜。</p>
+          <div class="title-actions">
+            <button id="btn-start" class="pixel-button primary wide" type="button">
+              <span class="button-glyph">▶</span>
+              <span class="button-copy">
+                <strong id="btn-start-label">进入花园</strong>
+                <small>种下炮塔 · 守住星光</small>
+              </span>
+            </button>
+            <button id="btn-help-title" class="pixel-button secondary icon-only-on-mobile" type="button" aria-label="玩法指南" title="玩法指南">
+              <svg class="icon"><use href="#icon-book"></use></svg>
+              <span>玩法指南</span>
+            </button>
+          </div>
+          <div class="title-meta">
+            <div class="meta-chip">
+              <svg class="icon"><use href="#icon-star"></use></svg>
+              <span id="title-stars">0 / 12</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-dot"></span>
+              <span id="title-progress">新芽档案</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="title-footer">
+        <span>原创像素塔防 · 触屏友好</span>
+        <span class="footer-divider">/</span>
+        <span>无需账号 · 进度自动保存</span>
+        <span class="title-version">v1.0</span>
+      </footer>
+    </section>
+
+    <section id="screen-levels" class="screen levels-screen" hidden aria-labelledby="levels-title">
+      <header class="subpage-header">
+        <button id="btn-levels-back" class="icon-button" type="button" aria-label="返回标题页">
+          <svg class="icon"><use href="#icon-back"></use></svg>
+        </button>
+        <div class="subpage-heading">
+          <span class="eyebrow">CHOOSE YOUR GARDEN</span>
+          <h2 id="levels-title">选择战场</h2>
+        </div>
+        <div class="subpage-stats">
+          <svg class="icon star-icon"><use href="#icon-star"></use></svg>
+          <span id="levels-stars">0</span>
+          <small>/ 12</small>
+        </div>
+      </header>
+      <div class="levels-content">
+        <p class="levels-intro" id="levels-intro">每一片花园都有自己的风。选一条路，种下第一株防线。</p>
+        <div id="level-grid" class="level-grid"></div>
+        <div class="levels-tip">
+          <span class="keycap">TIP</span>
+          三星评价取决于萝卜剩余生命。偶尔放一只小虫过去，也许能换来更漂亮的反击。
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen game-screen" hidden aria-label="游戏战场">
+      <header class="hud">
+        <div class="hud-left">
+          <button id="btn-game-back" class="icon-button hud-back" type="button" aria-label="打开暂停菜单">
+            <svg class="icon"><use href="#icon-back"></use></svg>
+          </button>
+          <div class="hud-stage">
+            <span id="hud-level-number" class="stage-number">1-1</span>
+            <span id="hud-level-name" class="stage-name">萤火草甸</span>
+          </div>
+        </div>
+        <div class="hud-stats" aria-label="战斗状态">
+          <div id="stat-coins" class="hud-stat coin-stat" title="星币">
+            <span class="stat-icon coin-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coin"></use></svg></span>
+            <strong id="hud-coins">170</strong>
+          </div>
+          <div id="stat-hp" class="hud-stat hp-stat" title="萝卜生命">
+            <span class="stat-icon"><svg class="icon"><use href="#icon-carrot"></use></svg></span>
+            <strong id="hud-hp">20</strong>
+          </div>
+          <div class="hud-stat wave-stat" title="波次">
+            <span class="stat-icon"><svg class="icon"><use href="#icon-wave"></use></svg></span>
+            <strong id="hud-wave">0/8</strong>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-speed" class="icon-button speed-button" type="button" aria-label="切换游戏速度" title="游戏速度">
+            <span id="speed-label">1×</span>
+          </button>
+          <button id="btn-pause" class="icon-button" type="button" aria-label="暂停游戏" title="暂停（P）">
+            <svg class="icon"><use href="#icon-pause"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="battle-layout">
+        <section class="stage-panel" aria-label="防御地图">
+          <div id="tutorial-strip" class="tutorial-strip" hidden>
+            <span class="tutorial-step"><b>1</b> 选炮塔</span>
+            <span class="tutorial-arrow">→</span>
+            <span class="tutorial-step"><b>2</b> 点石台</span>
+            <span class="tutorial-arrow">→</span>
+            <span class="tutorial-step"><b>3</b> 开波次</span>
+            <button id="btn-tutorial-dismiss" type="button" aria-label="关闭提示">×</button>
+          </div>
+          <div class="board-frame" id="board-frame">
+            <canvas id="game-canvas" width="720" height="480" aria-label="塔防地图，点击发光石台建造炮塔"></canvas>
+            <div class="board-vignette" aria-hidden="true"></div>
+            <div class="board-corner corner-tl" aria-hidden="true"></div>
+            <div class="board-corner corner-br" aria-hidden="true"></div>
+            <div id="wave-banner" class="wave-banner" hidden>
+              <span id="wave-banner-kicker">NIGHT WAVE</span>
+              <strong id="wave-banner-title">第 1 波</strong>
+              <span id="wave-banner-sub">虫群正在靠近</span>
+            </div>
+            <div id="board-toast" class="board-toast" role="status" aria-live="polite" hidden></div>
+            <div class="build-mode-badge" id="build-mode-badge" hidden>
+              <span id="build-mode-text">建造中</span>
+              <button id="btn-cancel-build" type="button">取消</button>
+            </div>
+            <div class="skill-mode-badge" id="skill-mode-badge" hidden>
+              <svg class="icon"><use href="#icon-spark"></use></svg>
+              <span>点击战场释放星落</span>
+              <button id="btn-cancel-skill" type="button">取消</button>
+            </div>
+          </div>
+          <div id="intel-slot-stage" class="intel-slot intel-slot-stage">
+          <section id="field-intel" class="field-intel" aria-label="战场情报">
+            <div class="intel-head">
+              <div class="intel-identity">
+                <span id="intel-level" class="intel-level">1-1</span>
+                <div class="intel-identity-copy">
+                  <span class="eyebrow">FIELD INTEL</span>
+                  <strong id="intel-name">萤火草甸</strong>
+                </div>
+                <span id="intel-difficulty" class="intel-difficulty easy">轻松</span>
+              </div>
+              <div class="intel-status">
+                <span id="intel-wave-status">布防中</span>
+                <b id="intel-wave-count">0 / 8</b>
+              </div>
+            </div>
+            <div class="intel-progress" aria-hidden="true">
+              <div id="intel-progress-track" class="intel-progress-track"></div>
+            </div>
+            <div class="intel-scout">
+              <div class="intel-scout-head">
+                <span class="eyebrow">THREAT SCOUT</span>
+                <span id="intel-scout-note">下一波敌情</span>
+              </div>
+              <div id="intel-enemies" class="intel-enemies"></div>
+            </div>
+            <div class="intel-objectives">
+              <div>
+                <span id="intel-objective-label">三星线</span>
+                <b id="intel-objective-value">生命 ≥ 17</b>
+              </div>
+              <div>
+                <span>波次奖励</span>
+                <b id="intel-reward">+12</b>
+              </div>
+              <div>
+                <span>可建石台</span>
+                <b id="intel-spots">21</b>
+              </div>
+            </div>
+            <div class="intel-broadcast">
+              <span class="intel-live-dot" aria-hidden="true"></span>
+              <p><b>萝卜通讯</b><span id="intel-tip">先种一株向阳花房，虫潮来之前就有底气。</span></p>
+            </div>
+          </section>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="建造与波次控制">
+          <div class="panel-grip" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="build-head">
+            <div class="build-heading">
+              <span class="eyebrow">BUILD &amp; GROW</span>
+              <h2>种下防线</h2>
+            </div>
+            <button id="btn-skill" class="skill-button" type="button" aria-label="使用星落技能">
+              <svg class="icon skill-icon"><use href="#icon-spark"></use></svg>
+              <span class="skill-text">
+                <strong>星落</strong>
+                <small id="skill-state">就绪</small>
+              </span>
+              <span id="skill-cooldown-ring" class="skill-cooldown-ring" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div id="dock-default" class="dock-default">
+            <div id="tower-list" class="tower-list" role="group" aria-label="炮塔选择"></div>
+            <p id="tower-hint" class="tower-hint">先选一株炮塔，再点击路边发光的石台。</p>
+          </div>
+
+          <div id="dock-inspector" class="dock-inspector" hidden>
+            <div class="inspector-main">
+              <div class="inspector-icon-wrap">
+                <canvas id="inspector-icon" width="88" height="78" aria-hidden="true"></canvas>
+                <div id="inspector-level-dots" class="level-dots" aria-label="炮塔等级"></div>
+              </div>
+              <div class="inspector-copy">
+                <div class="inspector-title-row">
+                  <div>
+                    <span id="inspector-role" class="eyebrow">单体速射</span>
+                    <h3 id="inspector-name">豌豆弩手</h3>
+                  </div>
+                  <button id="btn-inspector-close" class="mini-close" type="button" aria-label="关闭炮塔详情">×</button>
+                </div>
+                <p id="inspector-blurb">便宜、稳定，专门点名跑得最快的小虫。</p>
+                <div id="inspector-stats" class="inspector-stats"></div>
+              </div>
+            </div>
+            <div class="inspector-actions">
+              <button id="btn-upgrade" class="pixel-button primary compact" type="button">
+                <svg class="icon"><use href="#icon-up"></use></svg>
+                <span>升级</span>
+                <strong id="upgrade-cost">55</strong>
+              </button>
+              <button id="btn-sell" class="pixel-button danger compact" type="button">
+                <span>回收</span>
+                <strong id="sell-value">42</strong>
+              </button>
+            </div>
+          </div>
+
+          <div id="intel-slot-panel" class="intel-slot intel-slot-panel"></div>
+
+          <div class="play-bar">
+            <div class="wave-meta">
+              <div class="wave-meta-top">
+                <span id="wave-kicker" class="eyebrow">NEXT WAVE</span>
+                <span id="wave-count" class="wave-count">1 / 8</span>
+              </div>
+              <strong id="wave-name">试探</strong>
+              <div id="wave-enemy-preview" class="wave-enemy-preview" aria-label="下一波敌人预览"></div>
+            </div>
+            <button id="btn-wave" class="wave-button" type="button">
+              <span id="wave-button-label">开始波次</span>
+              <small id="wave-button-sub">准备好了</small>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="modal-layer" class="modal-layer" hidden>
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+
+      <section id="modal-help" class="modal pixel-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <button class="modal-close" type="button" data-close-modal="help" aria-label="关闭玩法指南">×</button>
+        <span class="eyebrow">FIELD NOTES</span>
+        <h2 id="help-title">守卫指南</h2>
+        <div class="help-grid">
+          <article class="help-card">
+            <div class="help-number">01</div>
+            <h3>选塔，种在石台上</h3>
+            <p>点击下方炮塔卡片，再点击地图上发光的石台。炮塔只能种在石台上。</p>
+          </article>
+          <article class="help-card">
+            <div class="help-number">02</div>
+            <h3>点炮塔，就能升级</h3>
+            <p>再次点击已经种下的炮塔，可以查看射程、升级或按七折回收。</p>
+          </article>
+          <article class="help-card">
+            <div class="help-number">03</div>
+            <h3>不同虫子，不同解法</h3>
+            <p>铁壳虫减伤，月蛾飞得快。用冰晶拖住，用重炮清群，用闪电菇连锁收割。</p>
+          </article>
+          <article class="help-card">
+            <div class="help-number">04</div>
+            <h3>星落是最亮的底牌</h3>
+            <p>点击“星落”后再点战场，范围伤害并眩晕敌人。冷却较长，留给虫潮最密的时候。</p>
+          </article>
+        </div>
+        <div class="help-controls">
+          <span><b>触屏</b> 点击选塔 / 点石台建造</span>
+          <span><b>键盘</b> 1–5 选塔 · 空格开波 · P 暂停 · Esc 取消</span>
+        </div>
+        <button class="pixel-button primary wide" type="button" data-close-modal="help">知道了，去种萝卜</button>
+      </section>
+
+      <section id="modal-tutorial" class="modal pixel-modal tutorial-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+        <div class="tutorial-scene" aria-hidden="true">
+          <div class="tutorial-carrot">
+            <span class="carrot-leaves"><i></i><i></i><i></i></span>
+            <span class="carrot-body"></span>
+          </div>
+          <div class="tutorial-spark spark-a"></div>
+          <div class="tutorial-spark spark-b"></div>
+        </div>
+        <span class="eyebrow">FIRST NIGHT</span>
+        <h2 id="tutorial-title">三步守住今晚</h2>
+        <div class="tutorial-steps">
+          <div><span>1</span><p><b>选炮塔</b><br>下方五张卡片任选其一</p></div>
+          <div><span>2</span><p><b>点石台</b><br>在地图发光位置种下防线</p></div>
+          <div><span>3</span><p><b>开波次</b><br>准备好了就迎战虫群</p></div>
+        </div>
+        <p class="tutorial-note">小提示：向日葵越早种下，产出的星币越多。</p>
+        <button id="btn-tutorial-start" class="pixel-button primary wide" type="button">开始布防</button>
+      </section>
+
+      <section id="modal-pause" class="modal pixel-modal pause-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <button class="modal-close" type="button" data-close-modal="pause" aria-label="继续游戏">×</button>
+        <span class="eyebrow">TAKE A BREATH</span>
+        <h2 id="pause-title">暂停中</h2>
+        <p class="modal-copy" id="pause-copy">虫子也停下来喘口气。</p>
+        <div class="pause-summary">
+          <div><span>当前波次</span><strong id="pause-wave">0 / 8</strong></div>
+          <div><span>星币</span><strong id="pause-coins">170</strong></div>
+          <div><span>炮塔</span><strong id="pause-towers">0</strong></div>
+        </div>
+        <div class="pause-settings">
+          <button id="btn-sound-pause" class="setting-row" type="button" aria-pressed="true">
+            <span class="setting-label">
+              <svg class="icon icon-sound"><use href="#icon-sound"></use></svg>
+              <svg class="icon icon-mute"><use href="#icon-mute"></use></svg>
+              声音与音乐
+            </span>
+            <span class="switch"><span></span></span>
+          </button>
+        </div>
+        <div class="modal-actions vertical">
+          <button id="btn-resume" class="pixel-button primary wide" type="button">继续守卫</button>
+          <div class="action-row">
+            <button id="btn-restart" class="pixel-button secondary compact" type="button">
+              <svg class="icon"><use href="#icon-restart"></use></svg>
+              <span>重新开始</span>
+            </button>
+            <button id="btn-to-levels" class="pixel-button secondary compact" type="button">返回关卡</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="modal-result" class="modal pixel-modal result-modal" hidden role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div id="result-ribbon" class="result-ribbon">VICTORY</div>
+        <div id="result-emblem" class="result-emblem" aria-hidden="true">
+          <div class="result-carrot">
+            <span class="carrot-leaves"><i></i><i></i><i></i></span>
+            <span class="carrot-body"></span>
+          </div>
+          <div class="result-sunburst"></div>
+        </div>
+        <div id="result-stars" class="result-stars" aria-label="关卡评价"></div>
+        <span id="result-kicker" class="eyebrow">NIGHT CLEARED</span>
+        <h2 id="result-title">星光守住了</h2>
+        <p id="result-copy" class="modal-copy">虫潮退去，萝卜叶尖还挂着一颗亮晶晶的露水。</p>
+        <div id="result-stats" class="result-stats">
+          <div><span>消灭虫群</span><strong id="result-kills">0</strong></div>
+          <div><span>收集星币</span><strong id="result-coins">0</strong></div>
+          <div><span>萝卜生命</span><strong id="result-hp">20</strong></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-result-next" class="pixel-button primary wide" type="button">下一片花园</button>
+          <div class="action-row">
+            <button id="btn-result-retry" class="pixel-button secondary compact" type="button">
+              <svg class="icon"><use href="#icon-restart"></use></svg>
+              <span>再来一次</span>
+            </button>
+            <button id="btn-result-levels" class="pixel-button secondary compact" type="button">关卡列表</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="global-toast" class="global-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">《星芽守卫战》需要启用 JavaScript 才能运行。</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/art-core.js"></script>
+  <script src="js/tower-art.js"></script>
+  <script src="js/enemy-art.js"></script>
+  <script src="js/fx-art.js"></script>
+  <script src="js/world-art.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/title-scene.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
